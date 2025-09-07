@@ -1,0 +1,142 @@
+<mat-card class="form-card">
+  <mat-card-header>
+    <mat-card-title class="title-row"
+      >Delta Capita Newsletter
+      <span class="spacer"></span>
+      <button
+        mat-button
+        mat-raised-button
+        color="primary"
+        [disabled]="(role$ | async) === 'user'"
+
+        (click)="goToContentDisplay()"
+      >
+        Content
+      </button>
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="dragableForms" (ngSubmit)="onSubmit()">
+      <div cdkDropList (cdkDropListDropped)="drop($event)">
+        <div
+          *ngFor="let field of formFields; let i = index"
+          cdkDrag
+          class="form-field-container"
+        >
+          <ng-container [ngSwitch]="field.type">
+            <!-- Description Input -->
+            <ng-container *ngSwitchCase="'input'">
+              <mat-form-field appearance="fill">
+                <mat-label>{{ field.label }}</mat-label>
+                <input
+                  matInput
+                  [formControlName]="field.id"
+                  placeholder="Enter {{ field.label | lowercase }}"
+                />
+                <mat-error
+                  *ngIf="dragableForms.get(field.id)?.hasError('required')"
+                >
+                  {{ field.label }} is required
+                </mat-error>
+              </mat-form-field>
+            </ng-container>
+
+            <!-- Address Group -->
+            <ng-container *ngSwitchCase="'group'">
+              <div class="nested-card">
+                <mat-card-title>{{ field.label }}</mat-card-title>
+                <div formGroupName="address">
+                  <mat-form-field appearance="fill">
+                    <mat-label>Street</mat-label>
+                    <input
+                      matInput
+                      formControlName="street"
+                      placeholder="Enter street"
+                    />
+                    <mat-error
+                      *ngIf="
+                        dragableForms
+                          .get('address.street')
+                          ?.hasError('minlength')
+                      "
+                    >
+                      Street must be at least 4 characters
+                    </mat-error>
+                  </mat-form-field>
+                  <mat-form-field appearance="fill">
+                    <mat-label>City</mat-label>
+                    <input
+                      matInput
+                      formControlName="city"
+                      placeholder="Enter city"
+                    />
+                  </mat-form-field>
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- Subscription Checkbox -->
+            <ng-container *ngSwitchCase="'checkbox'">
+              <mat-checkbox [formControlName]="field.id">{{
+                field.label
+              }}</mat-checkbox>
+            </ng-container>
+
+            <!-- Date Picker -->
+            <!-- Date Picker -->
+            <ng-container *ngSwitchCase="'datepicker'">
+              <mat-form-field appearance="fill">
+                <mat-label>{{ field.label }}</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="picker"
+                  [formControlName]="field.id"
+                  placeholder="Choose a date"
+                />
+                <mat-datepicker-toggle
+                  matIconSuffix
+                  [for]="picker"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error
+                  *ngIf="dragableForms.get(field.id)?.hasError('required')"
+                >
+                  {{ field.label }} is required
+                </mat-error>
+                <mat-error
+                  *ngIf="dragableForms.get(field.id)?.hasError('invalidDate')"
+                >
+                  Invalid date format (use MM DD YYYY)
+                </mat-error>
+              </mat-form-field>
+            </ng-container>
+
+            <!-- Edition Radio Buttons -->
+            <ng-container *ngSwitchCase="'radio'">
+              <mat-radio-group
+                [formControlName]="field.id"
+                aria-label="Select an edition"
+              >
+                <mat-label>{{ field.label }}</mat-label>
+                <mat-radio-button value="Standard">Standard</mat-radio-button>
+                <mat-radio-button value="Premium">Premium</mat-radio-button>
+                <mat-radio-button value="Deluxe">Deluxe</mat-radio-button>
+              </mat-radio-group>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+
+      <mat-card-actions>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="dragableForms.invalid"
+        >
+          Submit
+        </button>
+      </mat-card-actions>
+    </form>
+  </mat-card-content>
+</mat-card>

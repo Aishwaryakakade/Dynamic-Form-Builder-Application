@@ -1,0 +1,56 @@
+<mat-dialog-content>
+  <h2>Edit Form Submission</h2>
+  <form [formGroup]="formGroup">
+    <mat-form-field appearance="fill">
+      <mat-label>Description</mat-label>
+      <input matInput formControlName="description" placeholder="Enter description">
+      <mat-error *ngIf="formGroup.get('description')?.hasError('required')">
+        Description is required
+      </mat-error>
+    </mat-form-field>
+
+    <div class="nested-card">
+      <div>Address</div>
+      <div formGroupName="address">
+        <mat-form-field appearance="fill">
+          <mat-label>Street</mat-label>
+          <input matInput formControlName="street" placeholder="Enter street">
+          <mat-error *ngIf="formGroup.get('address.street')?.hasError('minlength')">
+            Street must be at least 4 characters
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city" placeholder="Enter city">
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-checkbox formControlName="isSubscribed">Subscribe to Newsletter</mat-checkbox>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Date (MM DD YYYY)</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="date" placeholder="Choose a date">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="formGroup.get('date')?.hasError('required')">
+        Date is required
+      </mat-error>
+      <mat-error *ngIf="formGroup.get('date')?.hasError('invalidDate')">
+        Invalid date format
+      </mat-error>
+    </mat-form-field>
+
+    <mat-radio-group formControlName="edition" aria-label="Select an edition">
+      <mat-label>Edition</mat-label>
+      <mat-radio-button value="Standard">Standard</mat-radio-button>
+      <mat-radio-button value="Premium">Premium</mat-radio-button>
+      <mat-radio-button value="Deluxe">Deluxe</mat-radio-button>
+    </mat-radio-group>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="formGroup.invalid">Save</button>
+  <button mat-button (click)="onCancel()">Cancel</button>
+</mat-dialog-actions>

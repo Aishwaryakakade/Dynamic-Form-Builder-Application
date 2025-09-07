@@ -1,0 +1,7 @@
+.action-buttons button {
+  margin-right: 8px; /* Add space between buttons */
+}
+
+.action-buttons button:last-child {
+  margin-right: 0; /* Remove margin from last button */
+}

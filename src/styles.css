@@ -1,1 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
+/* styles.css */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+* {
+  animation: inherit !important; /* Avoid overriding Material animations */
+}

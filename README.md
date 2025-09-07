@@ -30,7 +30,30 @@ Form has Description(text),
 ## Install NgRx 
 ng add @ngrx/store 
 npm install @ngrx/effects
+## Create Login Compoent
+A form where email, password and role is set
+## Create Action, reducer, and Effect for Login Form
 
-## Create Action, reducer, and Effect
+## Auth Gaurd here is used to check if path is Authorized 
+
+## Create Action, reducer, and Effect for form-builder
 
 When actions triggered perform Submission, Handle Success and Failure
+
+## Create  ContentDisplayComponent to display submitted form content
+
+A table where we display form content
+
+Rows of table can be edited and deleted only by Admin 
+
+## To Achive role based functionality 
+In login compoenent  set role, and navigate to FromBuilder Component
+If role is set to Admin, "Form Content" will be enabled. Within ContentDisplay Component Edit and Delete functionality will be enabled. 
+
+If role is User, form can be only filled and submitted
+
+## EditFrom compoennt opends when we click on  edit Button, and from can we edited by updating store
+
+
+
+

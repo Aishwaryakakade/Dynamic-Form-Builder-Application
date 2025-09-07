@@ -1,19 +1,17 @@
 <mat-card class="form-card">
-  <mat-card-header>
-    <mat-card-title class="title-row"
-      >Delta Capita Newsletter
-      <span class="spacer"></span>
+  <mat-card-header class="title-row">
+    <mat-card-title>Delta Capita Newsletter </mat-card-title> 
+    <span>
       <button
         mat-button
         mat-raised-button
         color="primary"
         [disabled]="(role$ | async) === 'user'"
-
         (click)="goToContentDisplay()"
       >
-        Content
+        Form Content
       </button>
-    </mat-card-title>
+    </span>
   </mat-card-header>
   <mat-card-content>
     <form [formGroup]="dragableForms" (ngSubmit)="onSubmit()">
@@ -116,11 +114,18 @@
               <mat-radio-group
                 [formControlName]="field.id"
                 aria-label="Select an edition"
+                class="radio-group"
               >
                 <mat-label>{{ field.label }}</mat-label>
-                <mat-radio-button value="Standard">Standard</mat-radio-button>
-                <mat-radio-button value="Premium">Premium</mat-radio-button>
-                <mat-radio-button value="Deluxe">Deluxe</mat-radio-button>
+                <mat-radio-button value="Standard" class="radio-right"
+                  >Standard</mat-radio-button
+                >
+                <mat-radio-button value="Premium" class="radio-right"
+                  >Premium</mat-radio-button
+                >
+                <mat-radio-button value="Deluxe" class="radio-right"
+                  >Deluxe</mat-radio-button
+                >
               </mat-radio-group>
             </ng-container>
           </ng-container>

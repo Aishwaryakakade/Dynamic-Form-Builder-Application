@@ -6,6 +6,8 @@
 .title-row {
   display: flex;
   align-items: center;
+  justify-content: space-around;
+  padding: 20px;
 }
 
 .spacer {
@@ -27,6 +29,18 @@
 .nested-card {
   padding: 16px;
   margin-bottom: 16px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.radio-right {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
 }
 
 mat-form-field {

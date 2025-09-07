@@ -1,5 +1,5 @@
 <mat-card class="login-card">
-  <mat-card-header>
+  <mat-card-header class="login-title">
     <mat-card-title>Login</mat-card-title>
   </mat-card-header>
   <mat-card-content>
@@ -7,8 +7,18 @@
       <mat-form-field appearance="fill">
         <mat-label>Username</mat-label>
         <input matInput formControlName="username" />
-        <mat-error *ngIf="loginForm.get('username')?.hasError('required')">
-          Username is required
+        <mat-error
+          *ngIf="
+            loginForm.get('username')?.invalid &&
+            loginForm.get('username')?.touched
+          "
+        >
+          <span *ngIf="loginForm.get('username')?.errors?.['required']"
+            >Username is required</span
+          >
+          <span *ngIf="loginForm.get('username')?.errors?.['pattern']"
+            >Please enter a valid email address</span
+          >
         </mat-error>
       </mat-form-field>
       <mat-form-field appearance="fill">
@@ -28,17 +38,19 @@
           Role is required
         </mat-error>
       </mat-form-field>
-      <button
-        mat-raised-button
-        color="primary"
-        type="submit"
-        [disabled]="loginForm.invalid || (authState$ | async)?.loggedIn"
-      >
-        <span *ngIf="(authState$ | async)?.loggedIn">Logging in...</span>
-        <span *ngIf="!(authState$ | async)?.loggedIn">Login</span>
-      </button>
-      <div *ngIf="(authState$ | async)?.error" class="error-message">
-        {{ (authState$ | async)?.error }}
+      <div class="btn-container">
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="loginForm.invalid || (authState$ | async)?.loggedIn"
+        >
+          <span *ngIf="(authState$ | async)?.loggedIn">Logging in...</span>
+          <span *ngIf="!(authState$ | async)?.loggedIn">Login</span>
+        </button>
+        <div *ngIf="(authState$ | async)?.error" class="error-message">
+          {{ (authState$ | async)?.error }}
+        </div>
       </div>
     </form>
   </mat-card-content>

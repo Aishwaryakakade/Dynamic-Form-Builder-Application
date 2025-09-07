@@ -4,3 +4,7 @@
 * {
   animation: inherit !important; /* Avoid overriding Material animations */
 }
+
+body {
+  font-family: 'Roboto', sans-serif;
+}

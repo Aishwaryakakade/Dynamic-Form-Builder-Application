@@ -17,6 +17,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Observable, take } from 'rxjs';
 import { AuthState } from '../../store/login/login-reducer';
 import { login, loginSuccess } from '../../store/login/login-action';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-login',
@@ -28,6 +29,7 @@ import { login, loginSuccess } from '../../store/login/login-action';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    MatButtonModule,
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
@@ -45,7 +47,15 @@ export class LoginComponent {
   constructor() {
     this.authState$ = this.store.select('auth');
     this.loginForm = this.formBuilder.group({
-      username: ['', Validators.required],
+      username: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(
+            /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+          ),
+        ],
+      ],
       password: ['', Validators.required],
       role: ['admin', Validators.required],
     });

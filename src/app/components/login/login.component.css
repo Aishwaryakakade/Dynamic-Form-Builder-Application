@@ -3,6 +3,11 @@
   margin: 20px auto;
   padding: 20px;
 }
+.login-title,  .btn-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 mat-form-field {
   width: 100%;
